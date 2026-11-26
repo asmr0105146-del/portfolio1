@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>간호학과 1학년 | AI 콘텐츠 포트폴리오</title>
+  <style>
+    /* ==========================================================================
+       1. 기본 변수 및 초기화 (주색: #B85042, 보조색: #E7E8D1)
+       ========================================================================== */
+    :root {
+      --primary: #B85042;        /* 주색: 따뜻하고 신뢰감을 주는 테라코타 코랄 */
+      --primary-dark: #943D32;   /* 주색 호버/강조용 딥 톤 */
+      --secondary: #E7E8D1;      /* 보조색: 눈이 편안한 세이지 크림 */
+      --secondary-light: #F5F6EB;/* 카드 및 서브 섹션용 밝은 보조색 */
+      --bg-white: #FFFFFF;
+      --text-main: #222624;      /* 높은 가독성을 위한 짙은 차콜 텍스트 */
+      --text-muted: #525955;     /* 보조 설명 텍스트 */
+      --border-color: #D5D7BE;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 12px rgba(34, 38, 36, 0.06);
+      --shadow-md: 0 8px 24px rgba(184, 80, 66, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+
+    /* 공통 컨테이너 */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 공통 섹션 여백 및 제목 */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 24px;
+      background-color: var(--primary);
+      border-radius: 4px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 32px;
+    }
+
+    /* ==========================================================================
+       2. 상단 내비게이션 & 헤더 (Header)
+       ========================================================================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--secondary);
+      color: var(--primary);
+    }
+
+    /* 히어로 헤더 영역 */
+    header.hero {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 72px 0;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--secondary);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: #FDFDFB;
+      opacity: 0.95;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background-color: var(--secondary);
+      color: var(--text-main);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .hero-btn:hover {
+      background-color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       3. 소개 섹션 (About)
+       ========================================================================== */
+    .about-section {
+      background-color: var(--secondary-light);
+    }
+
+    .about-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-lead {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .about-text {
+      color: var(--text-main);
+      font-size: 1.02rem;
+      line-height: 1.8;
+    }
+
+    .about-profile {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .profile-chip {
+      background-color: var(--secondary);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .profile-chip strong {
+      color: var(--primary-dark);
+      margin-right: 6px;
+    }
+
+    /* ==========================================================================
+       4. 프로젝트 갤러리 (Projects)
+       ========================================================================== */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* 작품 전체가 잘리지 않도록 비율 고정 없이 원본 비율 유지 */
+    .thumb-wrap {
+      width: 100%;
+      background-color: var(--secondary-light);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* 이미지/미디어 파일이 아직 폴더에 없을 때 보여줄 깔끔한 대체 화면 */
+    .img-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 20px;
+      width: 100%;
+      min-height: 200px;
+      border-radius: 8px;
+      background-color: var(--secondary);
+      color: var(--primary-dark);
+    }
+
+    .img-fallback.active {
+      display: flex;
+    }
+
+    .fallback-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .fallback-path {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: rgba(255, 255, 255, 0.75);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    /* 영상 및 오디오 플레이어 영역 */
+    .media-wrap {
+      width: 100%;
+      background-color: var(--secondary-light);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .media-wrap video {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background-color: #1A1D1B;
+      display: block;
+    }
+
+    .video-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .play-action-btn {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .play-action-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .media-file-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .podcast-player-box {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .podcast-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .podcast-badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--secondary);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .podcast-header strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .podcast-header small {
+      font-size: 0.82rem;
+      color: var(--secondary);
+    }
+
+    .podcast-player-box audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 8px;
+    }
+
+    .project-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--secondary);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .project-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .project-meta {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* ==========================================================================
+       5. 스킬 섹션 (Skills)
+       ========================================================================== */
+    .skills-section {
+      background-color: var(--secondary-light);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .skill-group {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-group h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      background-color: var(--secondary);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       6. 연락처 & 푸터 (Contact & Footer)
+       ========================================================================== */
+    .contact-box {
+      background-color: var(--secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: center;
+    }
+
+    .contact-box p {
+      color: var(--text-main);
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-white);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--secondary-light);
+    }
+
+    .copy-feedback {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      min-height: 22px;
+    }
+
+    footer {
+      background-color: var(--text-main);
+      color: var(--secondary);
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    footer .ai-notice {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       7. 모바일 반응형 설정
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 6px;
+      }
+
+      .nav-links a {
+        font-size: 0.84rem;
+        padding: 6px 8px;
+      }
+
+      header.hero {
+        padding: 54px 0;
+      }
+
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+
+      .hero p {
+        font-size: 0.98rem;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 메뉴 -->
+  <nav class="top-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">간호학과 AI 포트폴리오</a>
+      <ul class="nav-links">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">스킬</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 1. 헤더 (이름, 한 줄 소개) -->
+  <header id="top" class="hero">
+    <div class="container">
+      <span class="badge">간호학과 1학년 · 예비 간호사</span>
+      <!-- 아래 이름을 본인 이름으로 자유롭게 수정하세요 -->
+      <h1>양건모</h1>
+      <p>전공의 따뜻함에 생성형 AI 기술을 더해, 누구나 쉽고 친근하게 이해하는 건강 콘텐츠를 만듭니다.</p>
+      <a href="#projects" class="hero-btn">이번 학기 AI 프로젝트 보기</a>
+    </div>
+  </header>
+
+  <!-- 2. 소개 (About) -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <h2 class="section-title">소개</h2>
+      <p class="section-desc">이번 학기 수업과 AI 실습을 통해 성장한 기록입니다.</p>
+
+      <div class="about-card">
+        <div class="about-profile">
+          <span class="profile-chip"><strong>이름</strong>양건모</span>
+          <span class="profile-chip"><strong>학과</strong>간호학과</span>
+        </div>
+        <p class="about-text">
+          이번 학기는 저번 학기보다 더욱 알차게 보낼 수 있었습니다. 특히 'AI의 창의적 활용' 수업을 들음으로써 AI 활용 능력을 기른 것이 매우 실용적이었다고 생각합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 프로젝트 갤러리 (Projects) -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">프로젝트 갤러리</h2>
+      <p class="section-desc">이번 학기 제작한 이미지 작품, 홍보영상, 팟캐스트 결과물입니다.</p>
+
+      <div class="project-grid">
+        <!-- 프로젝트 1: images/work1.png -->
+        <article class="project-card">
+          <div class="thumb-wrap">
+            <img src="images/work1.png" data-alt-src="images/work1.png.png" alt="학과 홍보 포스터" onerror="handleImgError(this)">
+            <div class="img-fallback">
+              <div class="fallback-icon">🖼️</div>
+              <strong>작품 이미지 준비 중</strong>
+              <span class="fallback-path">images/work1.png</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">작품 01 · 이미지</span>
+            <h3>학과 홍보 포스터</h3>
+            <div class="project-meta">6 주차, ChatGPT</div>
+          </div>
+        </article>
+
+        <!-- 프로젝트 2: images/work2.png -->
+        <article class="project-card">
+          <div class="thumb-wrap">
+            <img src="images/work2.png" data-alt-src="images/work2.png.png" alt="마스코트 캐릭터" onerror="handleImgError(this)">
+            <div class="img-fallback">
+              <div class="fallback-icon">🖼️</div>
+              <strong>작품 이미지 준비 중</strong>
+              <span class="fallback-path">images/work2.png</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">작품 02 · 이미지</span>
+            <h3>마스코트 캐릭터</h3>
+            <div class="project-meta">6 주차, ChatGPT, gemini</div>
+          </div>
+        </article>
+
+        <!-- 프로젝트 3: images/work3.png -->
+        <article class="project-card">
+          <div class="thumb-wrap">
+            <img src="images/work3.png" data-alt-src="images/work3.png.png" alt="환자교육 픽토그램과 인포그래픽" onerror="handleImgError(this)">
+            <div class="img-fallback">
+              <div class="fallback-icon">🖼️</div>
+              <strong>작품 이미지 준비 중</strong>
+              <span class="fallback-path">images/work3.png</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">작품 03 · 이미지</span>
+            <h3>환자교육 픽토그램과 인포그래픽</h3>
+            <div class="project-meta">6 주차, ChatGPT, gemini</div>
+          </div>
+        </article>
+
+        <!-- 프로젝트 4: images/promo.mp4 영상 -->
+        <article class="project-card">
+          <div class="media-wrap">
+            <video id="promoVideo" controls preload="metadata" playsinline>
+              <source src="images/promo.mp4" type="video/mp4">
+              <source src="images/promo.mp4.mp4" type="video/mp4">
+              브라우저가 비디오 재생을 지원하지 않습니다.
+            </video>
+            <div class="video-controls-bar">
+              <button type="button" class="play-action-btn" id="promoPlayBtn" onclick="togglePromoVideo()">
+                ▶ 영상 재생
+              </button>
+              <span class="media-file-label">images/promo.mp4</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">작품 04 · 홍보영상</span>
+            <h3>올바른 손씻기</h3>
+            <div class="project-meta">AI 영상 제작 실습</div>
+          </div>
+        </article>
+
+        <!-- 프로젝트 5: images/podcast.mp3 팟캐스트 -->
+        <article class="project-card">
+          <div class="media-wrap">
+            <div class="podcast-player-box">
+              <div class="podcast-header">
+                <div class="podcast-badge-icon" aria-hidden="true">🎙️</div>
+                <div>
+                  <strong>비누의 효과와 올바른 손씻기</strong>
+                  <small>images/podcast.mp3</small>
+                </div>
+              </div>
+              <audio controls preload="metadata">
+                <source src="images/podcast.mp3" type="audio/mpeg">
+                <source src="images/podcast.mp3.MP3" type="audio/mpeg">
+                브라우저가 오디오 재생을 지원하지 않습니다.
+              </audio>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">작품 05 · 팟캐스트</span>
+            <h3>팟케스트</h3>
+            <div class="project-meta">AI 오디오 제작 실습</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 스킬 (Skills) -->
+  <section id="skills" class="skills-section">
+    <div class="container">
+      <h2 class="section-title">스킬</h2>
+      <p class="section-desc">전공 학습과 AI 콘텐츠 제작 실습을 통해 익힌 핵심 역량입니다.</p>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>🩺 간호·보건 기초 역량</h3>
+          <div class="tag-list">
+            <span class="skill-tag">#기초간호학_이해</span>
+            <span class="skill-tag">#감염예방_손위생교육</span>
+            <span class="skill-tag">#보건교육_스토리텔링</span>
+            <span class="skill-tag">#환자중심_커뮤니케이션</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>🤖 AI 콘텐츠 · 웹 제작 역량</h3>
+          <div class="tag-list">
+            <span class="skill-tag">#AI_포스터_이미지생성</span>
+            <span class="skill-tag">#AI_홍보영상_제작</span>
+            <span class="skill-tag">#AI_오디오_팟캐스트</span>
+            <span class="skill-tag">#HTML_CSS_원페이지웹</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 연락처 (Contact) - 개인정보(전화번호, 주소) 제외 -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">연락처</h2>
+      <p class="section-desc">프로젝트 피드백이나 학습 교류는 아래 이메일을 통해 편하게 연락해 주세요.</p>
+
+      <div class="contact-box">
+        <p>이메일 주소를 복사하여 포트폴리오 및 프로젝트 관련 문의를 보내실 수 있습니다.</p>
+        <div class="contact-actions">
+          <button type="button" class="btn-primary" onclick="copyEmail('awdrg246@naver.com')">
+            이메일 복사하기 (awdrg246@naver.com)
+          </button>
+          <a href="#top" class="btn-secondary">맨 위로 이동</a>
+        </div>
+        <div id="copyMessage" class="copy-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="container">
+      <p class="ai-notice">이 사이트의 글과 작품은 AI 도구의 도움으로 만들고 직접 다듬었습니다</p>
+      <p>© 2026 간호학과 양건모 AI 포트폴리오. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 외부 라이브러리 없이 동작하는 순수 JavaScript -->
+  <script>
+    function handleImgError(img) {
+      if (!img.dataset.triedAlt && img.dataset.altSrc) {
+        img.dataset.triedAlt = 'true';
+        img.src = img.dataset.altSrc;
+        return;
+      }
+      img.style.display = 'none';
+      if (img.nextElementSibling) {
+        img.nextElementSibling.classList.add('active');
+      }
+    }
+
+    function togglePromoVideo() {
+      const video = document.getElementById('promoVideo');
+      const btn = document.getElementById('promoPlayBtn');
+      if (!video || !btn) return;
+
+      if (video.paused) {
+        video.play();
+        btn.textContent = '⏸ 일시정지';
+      } else {
+        video.pause();
+        btn.textContent = '▶ 영상 재생';
+      }
+    }
+
+    const promoVideoEl = document.getElementById('promoVideo');
+    const promoBtnEl = document.getElementById('promoPlayBtn');
+    if (promoVideoEl && promoBtnEl) {
+      promoVideoEl.addEventListener('play', function () {
+        promoBtnEl.textContent = '⏸ 일시정지';
+      });
+      promoVideoEl.addEventListener('pause', function () {
+        promoBtnEl.textContent = '▶ 영상 재생';
+      });
+      promoVideoEl.addEventListener('ended', function () {
+        promoBtnEl.textContent = '▶ 영상 재생';
+      });
+    }
+
+    function copyEmail(emailText) {
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+
+      const messageEl = document.getElementById('copyMessage');
+      try {
+        document.execCommand('copy');
+        messageEl.textContent = '이메일 주소(' + emailText + ')가 클립보드에 복사되었습니다.';
+      } catch (err) {
+        messageEl.textContent = '복사에 실패했습니다. 직접 선택하여 복사해 주세요: ' + emailText;
+      }
+      document.body.removeChild(tempInput);
+    }
+  </script>
+</body>
+</html>
